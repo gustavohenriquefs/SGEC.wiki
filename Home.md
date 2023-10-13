@@ -9,4 +9,3 @@ Documentações do Sistema de Gerência de Eventos Culturais, desenvolvido para 
 - [Relatório da reunião com stakeholders do SGEC](https://docs.google.com/document/d/1V2H-7s2OGERGRu25v70TLanUsWnzceWYBd66Af5YVIM/edit#heading=h.lwumoe1ogjef)
 - [ATA reunião com os Stakeholders 28/09](https://docs.google.com/document/d/1KhqJo-M3GK5j7aXxUFmQ05WgIRX3bLrsRQc9atfBOYA/edit#heading=h.ggeepr74ogv5)
 - [ATA reunião com os Stakeholders 10/10](https://docs.google.com/document/d/1t31P05XEKItH7uWlyZbv0YHn2S57s5fdcQX_mRnJk0w/edit#heading=h.hcmfbiv0odzw)
-- [Manual de marca](https://docs.google.com/document/d/1hpsdC3TYhCDm8roY8djdjtmDhgVmArJ90MWIBCigKfg/edit?usp=sharing)
