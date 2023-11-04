@@ -120,3 +120,16 @@ public class ComponenteController(){
   }
 }
 ```
+
+### 3. Manipular lista de entidades utilizando o container `ObservableList`
+Em uma situação onde existem um conjunto de objetos carregados a partir do banco de dados ou inseridos pelo usuário, utilizar a classe `ObservableList` e os `Listeners` que podem ser adicionados à ela é uma boa opção.
+> **_NOTA_:** JavaFX não disponibiliza ObservableStack ou ObservableQueue nativamente
+#### Exemplo: usuário insere arquivos ao interagir com a tela, mostrando a última imagem inserida pelo usuário ao lado
+![Imagem exemplo](https://github.com/gustavohenriquefs/SGEC/assets/110267046/f7ce1103-fd17-4096-b1f4-5e8dcff2d949)
+```java
+public class Controller(){
+
+
+}
+```
+
