@@ -5,6 +5,7 @@ Esta página trata das principais práticas recomendadas para uma maior eficiên
 ## Camada DAO
 
 ### 1. Incluir os métodos de vincular e desvincular dentro da classe DAO da entidade mais fraca. 
+
 No caso de uma entidade que esteja relacionada com outra entidade por meio de uma tabela auxiliar (relação muitos para muitos), a forma recomendada de realizar esse vínculo pela aplicação é incluir os detalhes da query de vínculo como responsabilidade da entidade fraca, dessa forma, o encapsulamento é mantido, e o DAO da EntidadeForte cumprirá o princípio open-closed. 
 #### Errado        
 ```java 
@@ -38,6 +39,84 @@ public class EntidadeFracaDAO{
     } 
 }
 ```
+### 2. Utilizar `executeUpdate` para métodos de atualização e remoção
+Ao executar uma query de update ou delete com o método `execute`dentro de um bloco try, existe a possibilidade de nenhuma alteração ser feita e obtermos um resultado true, ao usar `executeUpdate` podemos verificar o número de alterações e realizar o tratamento adequado.
+
+#### Errado
+```java
+public boolean updateEntidade(Entidade entidade){
+ String query = "UPDATE <entidade> SET <coluna>=? WHERE id_entidade=?"
+ try {
+     PreparedStatement statement = connection.prepareStatement(query);
+     statement.setObject(1, entidade.getNovoValor();
+     statement.setInt(2,entidade.getId());
+     statement.execute(); //executa normalmente, mesmo sem alteracoes
+     statement.close();
+     return true; 
+ }
+ catch(SQLException e) {
+     return false;
+ }
+} 
+```
+#### Correto
+
+```java
+public boolean updateEntidade(Entidade entidade){
+ String query = "UPDATE <entidade> SET <coluna>=? WHERE id_entidade=?"
+ try {
+     PreparedStatement statement = connection.prepareStatement(query);
+     statement.setObject(1, entidade.getNovoValor();
+     statement.setInt(2,entidade.getId());
+     int numAlteracoes = statement.executeUpdate(); // executa a query e mostra o numero de alteracoes
+     statement.close();
+     return numAlteracoes > 0; 
+ }
+ catch(SQLException e) {
+     return false;
+ }
+} 
+```
 
 ## Camada Controller 
+### 1. Carregar conteúdo de arquivos .fxml usando a classe abstrata `Parent`
+A interface da maioria dos componentes de interação está definida em um arquivo .fxml, para incluir esses componentes em tempo de execução é necessário utilizar a classe FXMLLoader junto do URL ou caminho desse componente. Ao usar o método load, toda a hierarquia de Panes é adicionada ao Stage (a tela). 
 
+A justificativa para usar a classe `Parent` é que: não é necessário saber qual o Pane principal do componente, seguindo o princípio de substituição de Liskov.
+#### Errado
+```java
+public void addPreview(){
+    FXMLLoader loader = new FXMLLoader("path/componente");
+    VBox componente = (VBox) loader.load(); //alteracoes na hierarquia do componente causariam erro aqui
+    paneComponentes.getChildren().add(componente);
+}
+``` 
+
+#### Correto
+```java
+public void addPreview(){
+    FXMLLoader loader = new FXMLLoader("path/componente");
+    Parent componente = loader.load();
+    paneComponentes.getChildren().add(componente);
+}
+``` 
+### 2. Guardar o controller da página em que um componente foi carregado
+O framework JavaFX não disponibiliza nenhum método para realizar `unload` com o FXMLLoader, portanto, para remover um componente da tela, é preciso ter uma referência de qual instância deve ser removida. Uma forma de realizar isso consiste em guardar o Controller da página que utiliza o componente dentro do Controller deste e ao interagir com a opção de remover, chamar este controller. 
+
+#### Alternativa 
+```java
+public class SuperController(){
+  public void removerPane(Node node){ //metodo que possui a logica para remover um Pane da tela
+      ...
+  }
+}
+
+public class ComponenteController(){
+  @FXML
+  private Parent root; //pane raiz do componente
+  private SuperController superController;
+  public void remover(){
+      superController.removerPane(this.root);
+  }
+}
+```
