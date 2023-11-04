@@ -128,8 +128,25 @@ Em uma situação onde existem um conjunto de objetos carregados a partir do ban
 ![Imagem exemplo](https://github.com/gustavohenriquefs/SGEC/assets/110267046/f7ce1103-fd17-4096-b1f4-5e8dcff2d949)
 ```java
 public class Controller(){
+    @FXML
+    private Image ultimaImagem;
+    private ObservableList<URL> listaLinks;
 
+    public void initialize(){
+        listaLinks.addListener(new ListChangeListener<URL>() {
+            @Override
+            public void onChanged(
+                    ListChangeListener.Change<? extends URL> change) {
 
-}
+                if (change.wasAdded()) {
+                    image = new Image(change) //setar a imagem usando o link adicionado
+                    
+                }
+                if (change.wasRemoved()) {
+                    image = new Image(listaLinks.get(listaLinks.size()-1)) //imagem passa a ser a anterior
+                }
+            });
+        }
+    }
 ```
 
