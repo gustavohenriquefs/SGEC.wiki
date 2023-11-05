@@ -22,3 +22,7 @@ Esta seção detalha arquivos de configuração recomendados, mas não obrigató
 * [.vscode/launch.json](https://gist.github.com/Joao-Pedro-P-Holanda/22d41b6362bdd59bc4ae2a1e2165dc2d) - arquivo com as configurações do debugger na porta 8000
 * [formatter eclipse](https://github.com/google/styleguide/blob/gh-pages/eclipse-java-google-style.xml) - arquivo com configurações de formatação automática
 
+# Apêndice
+Esta seção trata de outras configurações usadas com menor frequência e/ou não relacionadas diretamente ao desenvolvimento
+
+* **Importar as imagens de toda a modelagem presente no arquivo .astah**: `astah-command -image cl -f "~/Modelagem SGEC.asta" -o doc/modelagem`
