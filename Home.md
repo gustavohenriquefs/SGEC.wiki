@@ -14,4 +14,6 @@ Esta seção possui os relatórios das reuniões realizadas com stakeholders do 
 
 ***
  * [Modelagem](https://github.com/gustavohenriquefs/SGEC/wiki/Modelagem): Diagramas de classes e esquema relacional do banco de dados criados para o projeto, utilizando as ferramentas *astah uml* e *pgadmin4*.
- * [Prototipação](https://github.com/gustavohenriquefs/SGEC/wiki/Prototipação) : Protótipos de alta e baixa fidelidade criados utilizando a ferramenta *figma*.
+ * [Prototipação](https://github.com/gustavohenriquefs/SGEC/wiki/Prototipação): Protótipos de alta e baixa fidelidade criados utilizando a ferramenta *figma*.
+ * [Guideline](https://github.com/gustavohenriquefs/SGEC/wiki/Guideline): Recomendações para o desenvolvimento
+ * [Configurações](https://github.com/gustavohenriquefs/SGEC/wiki/Configurações): Comandos, arquivos, entre outros artefatos usados no desenvolvimento e execução do projeto
