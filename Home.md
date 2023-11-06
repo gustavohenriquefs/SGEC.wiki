@@ -17,3 +17,6 @@ Esta seção possui os relatórios das reuniões realizadas com stakeholders do 
  * [Prototipação](https://github.com/gustavohenriquefs/SGEC/wiki/Prototipação): Protótipos de alta e baixa fidelidade criados utilizando a ferramenta *figma*.
  * [Guideline](https://github.com/gustavohenriquefs/SGEC/wiki/Guideline): Recomendações para o desenvolvimento
  * [Configurações](https://github.com/gustavohenriquefs/SGEC/wiki/Configurações): Comandos, arquivos, entre outros artefatos usados no desenvolvimento e execução do projeto
+***
+#Em andamento
+- [Relatório de experiência](https://docs.google.com/document/d/1YR3cdK6ELB3B_y5HbzuXFy7224ga9OUB-NRi5unL428/edit)
