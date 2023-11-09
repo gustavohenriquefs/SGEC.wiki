@@ -149,4 +149,32 @@ public class Controller(){
         }
     }
 ```
+## Camada Service
 
+### 1. Separar gets de metadados e conteúdo de um arquivo
+
+Ao adicionar um novo arquivo no sistema, o conteúdo dele não será usado imediatamente pela aplicação, por isso, faz-se necessário desacoplar o conteúdo dos metadados ao resgatar um arquivo do sistema de mídia escolhido. Por exemplo, para carregar a lista de arquivos de um evento e mostrar o preview de cada um, só são necessários os metadados, mas ao clicar na opção de baixar um arquivo, a aplicação deve capturar o conteúdo e transferir para um objeto do tipo `java.io.File` e assim poder copiar o conteúdo em um outro diretório do usuário.
+
+```java
+public class Service{
+    ...
+    public ServiceFile getMetadata(String nomeBucket,String chaveArquivo){
+      //busca metadados usando as classes especificas da sdk 
+      var object = client.getObject(nomeBucket, chaveArquivo);
+      var metadata = object.getObjectMetadata();
+      Time dataModificacao = metadata.getLastModified().getTime();
+      long tamanhoArquivo = metadata.getContentLength();
+      return new ServiceFile(dataModificacao,tamanhoArquivo);
+    }
+   public File getArquivo(String nomeBucket, String chaveArquivo) {
+      var object = client.getObject(nomeBucket, chaveArquivo);
+      InputStream content = object.getObjectContent();
+      File newFile;
+      newFile = File.createTempFile(chaveArquivo, findFileSuffix(chaveArquivo));
+      newFile.deleteOnExit();
+      OutputStream output = new FileOutputStream(newFile, false);
+      content.transferTo(output);
+      return newFile;
+   }
+}
+```
