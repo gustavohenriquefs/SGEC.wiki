@@ -149,6 +149,39 @@ public class Controller(){
         }
     }
 ```
+#### 4. Alterar o conteúdo de um preview sem realizar alterações no banco
+Para alterar as informações em um participante ou instituição de forma que possam ser revertidas facilmente, o ideal é realizar as mudanças primeiramente na camada controller, e somente após o usuário salvar essas alterações subir essas alterações para o banco de dados. 
+
+#### Exemplo: alterar os campos de um participante dentro do preview dele
+```java
+/**
+mapa contendo a lista de nodes presentes em um campo antes de ser atualizado, acessada pelo campo especifico
+*/
+private ObservableMap<Parent, List<Node>> previousChildren = FXCollections.observableHashMap();
+...
+/**
+metodo que substitui um campo com label para um textfield usado na entrada de um novo valor, 
+
+se o usuario confirmar a alteracao com a tecla ENTER entao restaura o campo para o estado anterior e altera o texto existente,
+
+se o usuário cancelar com a tecla ESCAPE, retorna ao estado anterior sem alterações
+*/
+private void updateField(Labeled labeled, Pane fieldParent) {
+        ObservableList<Node> oldNodes = FXCollections.observableArrayList(fieldParent.getChildren());
+        previousChildren.put(campoNome, oldNodes);
+        TextField textField = new TextField(labeled.getText());
+        textField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                labeled.setText(textField.getText());
+                fieldParent.getChildren().setAll(previousChildren.get(campoNome));
+            } else if (event.getCode() == KeyCode.ESCAPE) {
+                fieldParent.getChildren().setAll(previousChildren.get(campoNome));
+            }
+        });
+        fieldParent.getChildren().setAll(textField);
+    }
+
+```
 ## Camada Service
 
 ### 1. Separar gets de metadados e conteúdo de um arquivo
