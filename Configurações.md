@@ -45,5 +45,5 @@ Esta seção trata de outras configurações usadas com menor frequência e/ou n
 
 * **Importar as imagens de toda a modelagem presente no arquivo .astah**: 
 ```
-astah-command -image cl -f "~/Modelagem SGEC.asta" -o doc/modelagem
+astah-command -image cl -f "Modelagem SGEC.asta" -o doc/modelagem
 ```
