@@ -5,6 +5,7 @@ Esta seção contém os documentos que definem as soluções que o projeto visa 
 - [Documento de escopo](https://docs.google.com/document/d/1NJnKRtBXk7aDzPu4TFzDQujLosVwiG4CRGnT0kPvZZU/edit#heading=h.gjdgxs)
 - [Documento de requisitos](https://docs.google.com/document/d/1GbATzQcBJRzT0h8nqWJAIJ0MMmWWs30VCnqohQHQW8k/edit)
 - [Documento de processos, ferramentas e tecnologias](https://docs.google.com/document/d/1LNrDuf7fb1ANzLLQO3XkJtnz1i7yutjO6dGVrDRcK7Y/edit?usp=sharing)
+- [Relatório de experiência](https://docs.google.com/document/d/1YR3cdK6ELB3B_y5HbzuXFy7224ga9OUB-NRi5unL428/edit)
 ## Relatórios de reuniões com clientes
 Esta seção possui os relatórios das reuniões realizadas com stakeholders do projeto para elicitação e validação de requisitos, os relatórios de apresentações parciais do produto também estão incluídos
 - [Relatório da reunião de alinhamento com stakeholders](https://docs.google.com/document/d/11iA-hYOTE1jwqIzB_d4N0LFmx2dQBGvQYxCbgemf1aI/edit#heading=h.xwz9nwz318q8)
@@ -17,5 +18,3 @@ Esta seção possui os relatórios das reuniões realizadas com stakeholders do 
  * [Prototipação](https://github.com/gustavohenriquefs/SGEC/wiki/Prototipação): Protótipos de alta e baixa fidelidade criados utilizando a ferramenta *figma*.
  * [Guideline](https://github.com/gustavohenriquefs/SGEC/wiki/Guideline): Recomendações para o desenvolvimento
  * [Configurações](https://github.com/gustavohenriquefs/SGEC/wiki/Configurações): Comandos, arquivos, entre outros artefatos usados no desenvolvimento e execução do projeto
-## Em andamento
-- [Relatório de experiência](https://docs.google.com/document/d/1YR3cdK6ELB3B_y5HbzuXFy7224ga9OUB-NRi5unL428/edit)
